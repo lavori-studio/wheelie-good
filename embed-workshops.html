@@ -1,7 +1,7 @@
 <!--
   WORKSHOPS PAGE — sign-ups go to a Google Form (responses land in a Google Sheet).
 
-  ONE-TIME SETUP (see the 4 spots marked "SETUP" below):
+  ONE-TIME SETUP (done Dec 2026, kept here for reference if the form is ever rebuilt):
     1. Make a Google Form with these questions, all "Short answer" except Notes ("Paragraph"):
          Name (required) · Email (required) · Phone · Workshop (required) · Notes
        In Settings > Responses, set "Collect email addresses" to "Do not collect"
@@ -198,14 +198,14 @@
         </div>
 
         <div>
-          <!-- SETUP 1 of 4: replace YOUR_FORM_ID with the long ID from your Google Form's link -->
-          <form class="wgb-form" id="wgb-form" action="https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse" method="POST" target="_blank">
+          <!-- Connected to the "Wheelie Good Workshop Sign-ups" Google Form -->
+          <form class="wgb-form" id="wgb-form" action="https://docs.google.com/forms/d/e/1FAIpQLSdd6ek-BL-9mJY-GynX3WH78OGOVQr6MkVCEzHvyXtIWG653w/formResponse" method="POST" target="_blank">
 
-            <!-- SETUP 2 of 4: replace each entry.NAME_… with the entry.NUMBER from the pre-filled link -->
+            <!-- Each name="entry.NUMBER" matches one question in the Google Form: Workshop, Name, Email, Phone, Notes -->
             <div class="wgb-field wgb-field-full">
               <label for="wgb-workshop">Workshop</label>
-              <!-- SETUP 3 of 4 (ongoing): keep these options in sync with the workshop list above -->
-              <select id="wgb-workshop" name="entry.WORKSHOP_ID" required>
+              <!-- Keep these options in sync with the workshop list above -->
+              <select id="wgb-workshop" name="entry.438747861" required>
                 <option value="">Choose a workshop…</option>
                 <option>Flat Fix 101 — Tue Jan 12</option>
                 <option>Winter Riding Prep — Thu Jan 21</option>
@@ -216,22 +216,22 @@
 
             <div class="wgb-field">
               <label for="wgb-name">Name</label>
-              <input id="wgb-name" name="entry.NAME_ID" type="text" autocomplete="name" required>
+              <input id="wgb-name" name="entry.648739184" type="text" autocomplete="name" required>
             </div>
 
             <div class="wgb-field">
               <label for="wgb-email">Email</label>
-              <input id="wgb-email" name="entry.EMAIL_ID" type="email" autocomplete="email" required>
+              <input id="wgb-email" name="entry.1869766572" type="email" autocomplete="email" required>
             </div>
 
             <div class="wgb-field wgb-field-full">
               <label for="wgb-phone">Phone <span class="wgb-opt">(optional)</span></label>
-              <input id="wgb-phone" name="entry.PHONE_ID" type="tel" autocomplete="tel">
+              <input id="wgb-phone" name="entry.1061450614" type="tel" autocomplete="tel">
             </div>
 
             <div class="wgb-field wgb-field-full">
               <label for="wgb-notes">Anything we should know? <span class="wgb-opt">(optional)</span></label>
-              <textarea id="wgb-notes" name="entry.NOTES_ID" placeholder="Bringing a friend, your bike type, accessibility needs…"></textarea>
+              <textarea id="wgb-notes" name="entry.169009845" placeholder="Bringing a friend, your bike type, accessibility needs…"></textarea>
             </div>
 
             <p class="wgb-form-status" id="wgb-form-status" role="alert"></p>
