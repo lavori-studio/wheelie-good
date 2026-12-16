@@ -41,7 +41,7 @@
   .wgb h2 { font-size: clamp(1.5rem,3vw,2.2rem); }
   .wgb h3 { font-size: 1.15rem; }
   .wgb .wgb-divider { width: 48px; height: 4px; background: var(--light-blue); border-radius: 2px; margin: 1rem 0 1.5rem; }
-  .wgb .wgb-intro { max-width: 640px; font-size: 1rem; line-height: 1.8; margin-bottom: 2.5rem; }
+  .wgb .wgb-intro { font-size: 1rem; line-height: 1.8; margin-bottom: 2.5rem; }
   .wgb .wgb-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 2rem; font-family: var(--font-body); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; border-radius: var(--radius); transition: all var(--transition); border: 2px solid transparent; cursor: pointer; }
   .wgb .wgb-btn-primary { background: var(--dark-blue); color: var(--white); border-color: var(--dark-blue); }
   .wgb .wgb-btn-primary:hover { background: #134678; border-color: #134678; }
@@ -63,6 +63,11 @@
   .wgb .wgb-ws-body p { font-size: .9rem; line-height: 1.7; color: #444; max-width: 620px; }
   .wgb .wgb-ws-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .6rem; font-size: .8rem; font-weight: 700; color: var(--dark-blue); }
   .wgb .wgb-ws-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+  /* Multi-session workshops */
+  .wgb .wgb-ws-count { display: inline-block; margin-top: .5rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 2px; background: rgba(101,139,67,.14); color: var(--green-text); white-space: nowrap; }
+  .wgb .wgb-ws-sessions { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .wgb .wgb-ws-sessions li { font-size: .8rem; padding: .3rem .7rem; border: 1px solid rgba(26,89,156,.25); border-radius: var(--radius); background: #F7FAFD; }
+  .wgb .wgb-ws-sessions li strong { color: var(--dark-blue); margin-right: .3rem; }
 
   /* SIGN-UP FORM */
   .wgb .wgb-signup { background: var(--white); border-radius: var(--radius); border-top: 4px solid var(--green); padding: 2.5rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; scroll-margin-top: 2rem; }
@@ -137,7 +142,6 @@
   <section class="wgb-section">
     <div class="wgb-container">
 
-      <p class="wgb-eyebrow">Learn by Doing</p>
       <h2>Upcoming Workshops</h2>
       <div class="wgb-divider"></div>
       <p class="wgb-intro">Small groups, real tools, and friendly instruction. Our workshops are held at the shop and are open to every skill level — bring your own bike if you can, or use one of ours. Spots are limited, so sign up below to save yours.</p>
@@ -175,14 +179,20 @@
           <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="E-Bike &amp; Cargo Bike Clinic — Sun Jan 24">Sign Up</a></div>
         </li>
 
+        <!-- MULTI-SESSION WORKSHOP: the date box shows the first session; list every session below the description -->
         <li class="wgb-ws">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Feb</div><div class="wgb-ws-day">7</div><div class="wgb-ws-dow">Sun</div></div>
+          <div class="wgb-ws-date"><div class="wgb-ws-month">Feb</div><div class="wgb-ws-day">2</div><div class="wgb-ws-dow">Tue</div><div class="wgb-ws-count">3 sessions</div></div>
           <div class="wgb-ws-body">
-            <h3>Drivetrain Basics: Clean, Lube &amp; Adjust</h3>
-            <p>Get to know your chain, cassette, and derailleurs. We'll clean and lube a drivetrain together, then tune shifting so it's quiet and crisp.</p>
-            <div class="wgb-ws-meta"><span>10:00 – 11:30 AM</span><span>$20</span><span>8 spots</span></div>
+            <h3>Bike Maintenance Series</h3>
+            <p>Three evenings, one bike at a time. Week by week we'll cover brakes, drivetrain, and wheels, so by the end you can keep your own bike running smoothly. One sign-up covers all three sessions.</p>
+            <ul class="wgb-ws-sessions">
+              <li><strong>1</strong>Tue Feb 2</li>
+              <li><strong>2</strong>Tue Feb 9</li>
+              <li><strong>3</strong>Tue Feb 16</li>
+            </ul>
+            <div class="wgb-ws-meta"><span>7:30 – 9:00 PM each night</span><span>$60 for the series</span><span>8 spots</span></div>
           </div>
-          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Drivetrain Basics — Sun Feb 7">Sign Up</a></div>
+          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Bike Maintenance Series — Tue Feb 2, 9 &amp; 16">Sign Up</a></div>
         </li>
 
       </ul>
@@ -190,11 +200,10 @@
       <!-- SIGN-UP FORM -->
       <div class="wgb-signup" id="wgb-signup">
         <div class="wgb-signup-aside">
-          <p class="wgb-eyebrow">Save Your Spot</p>
           <h2>Sign up for a workshop</h2>
           <div class="wgb-divider"></div>
-          <p>Pick a workshop and leave your details. We'll confirm your spot by email within a day or two. Paid workshops are paid at the shop on the day.</p>
-          <p>Can't make it after all? Just reply to your confirmation email or call us at <a href="tel:7737399119">(773) 739-9119</a> so someone else can take your spot.</p>
+          <p>Pick a workshop and enter your information here. We'll confirm your spot by texting you a link to pay within a day or two. Your signup is only complete after you have completed payment.</p>
+          <p>Can't make it after all? Just reply to our text or call us at <a href="tel:7737399119">(773) 739-9119</a> so someone else can take your spot.</p>
         </div>
 
         <div>
@@ -210,7 +219,7 @@
                 <option>Flat Fix 101 — Tue Jan 12</option>
                 <option>Winter Riding Prep — Thu Jan 21</option>
                 <option>E-Bike &amp; Cargo Bike Clinic — Sun Jan 24</option>
-                <option>Drivetrain Basics — Sun Feb 7</option>
+                <option>Bike Maintenance Series — Tue Feb 2, 9 &amp; 16</option>
               </select>
             </div>
 
@@ -225,13 +234,13 @@
             </div>
 
             <div class="wgb-field wgb-field-full">
-              <label for="wgb-phone">Phone <span class="wgb-opt">(optional)</span></label>
-              <input id="wgb-phone" name="entry.1061450614" type="tel" autocomplete="tel">
+              <label for="wgb-phone">Phone <span class="wgb-opt">(we'll text your payment link here)</span></label>
+              <input id="wgb-phone" name="entry.1061450614" type="tel" autocomplete="tel" required>
             </div>
 
             <div class="wgb-field wgb-field-full">
               <label for="wgb-notes">Anything we should know? <span class="wgb-opt">(optional)</span></label>
-              <textarea id="wgb-notes" name="entry.169009845" placeholder="Bringing a friend, your bike type, accessibility needs…"></textarea>
+              <textarea id="wgb-notes" name="entry.169009845" placeholder="What you're trying to get out of the workshop, your bike type, any accessibility needs, etc."></textarea>
             </div>
 
             <p class="wgb-form-status" id="wgb-form-status" role="alert"></p>
@@ -244,7 +253,7 @@
 
           <div class="wgb-thanks" role="status" aria-live="polite">
             <h3>You're on the list!</h3>
-            <p>Thanks for signing up. We'll send a confirmation to your email soon. Questions in the meantime? Call <a href="tel:7737399119">(773) 739-9119</a>.</p>
+            <p>Thanks for signing up. We'll text you a link to pay within a day or two. Your spot is confirmed once payment is complete. Questions in the meantime? Call <a href="tel:7737399119">(773) 739-9119</a>.</p>
             <button type="button" class="wgb-btn wgb-btn-outline" id="wgb-again">Sign up for another</button>
           </div>
 
