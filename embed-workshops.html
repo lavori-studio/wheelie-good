@@ -15,8 +15,8 @@
   ADDING / REMOVING A WORKSHOP:
     Copy one <li class="wgb-ws"> block (including its <details> section) and edit it, then add a
     matching <option> in the Workshop dropdown in the form. Delete both when the class is over.
-    For a multi-session class, the date box shows the first session and every session goes in
-    the wgb-ws-sessions list.
+    List every session (day, date and time) in the class's wgb-ws-when box, and set its
+    heading ("Meets once", "Meets twice", "Meets 6 times").
 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Lato:wght@300;400;700&family=Nunito:wght@700;800;900&display=swap');
@@ -54,22 +54,23 @@
   .wgb .wgb-ws-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 4rem; }
   .wgb .wgb-ws {
     background: var(--white); border-radius: var(--radius); border: 1px solid rgba(0,0,0,.06);
-    display: grid; grid-template-columns: 96px 1fr auto; gap: 1.75rem; align-items: center;
+    display: grid; grid-template-columns: 250px 1fr auto; grid-template-rows: auto 1fr; gap: 1.75rem; align-items: start;
     padding: 1.5rem 1.75rem;
   }
-  .wgb .wgb-ws-date { text-align: center; border-right: 1px solid rgba(0,0,0,.08); padding-right: 1.5rem; }
-  .wgb .wgb-ws-month { font-family: var(--font-sub); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; color: var(--red); }
-  .wgb .wgb-ws-day { font-family: var(--font-display); font-weight: 900; font-size: 2.4rem; line-height: 1; color: var(--off-black); }
-  .wgb .wgb-ws-dow { font-size: .75rem; color: #666; text-transform: uppercase; letter-spacing: .08em; margin-top: .2rem; }
+  /* "When" box: every session's date and time */
+  .wgb .wgb-ws-when { grid-row: span 2; align-self: start; background: #F7FAFD; border: 1px solid rgba(26,89,156,.2); border-radius: var(--radius); padding: 1rem 1.1rem; }
+  .wgb .wgb-ws-when h4 { font-family: var(--font-body); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: #666; margin-bottom: .35rem; }
+  .wgb .wgb-ws-when ol { list-style: none; }
+  .wgb .wgb-ws-when li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .45rem 0; border-top: 1px solid rgba(0,0,0,.07); }
+  .wgb .wgb-ws-when li:first-child { border-top: 0; }
+  .wgb .wgb-ws-when-date { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+  .wgb .wgb-ws-when-date small { display: block; font-family: var(--font-body); font-weight: 400; font-size: .7rem; color: #666; text-transform: uppercase; letter-spacing: .08em; }
+  .wgb .wgb-ws-when-time { font-weight: 700; font-size: .85rem; color: var(--dark-blue); white-space: nowrap; }
   .wgb .wgb-ws-body h3 { margin-bottom: .35rem; }
   .wgb .wgb-ws-body p { font-size: .9rem; line-height: 1.7; color: #444; max-width: 620px; }
   .wgb .wgb-ws-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .6rem; font-size: .8rem; font-weight: 700; color: var(--dark-blue); }
   .wgb .wgb-ws-meta span { display: inline-flex; align-items: center; gap: .35rem; }
   /* Multi-session workshops */
-  .wgb .wgb-ws-count { display: inline-block; margin-top: .5rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 2px; background: rgba(101,139,67,.14); color: var(--green-text); white-space: nowrap; }
-  .wgb .wgb-ws-sessions { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
-  .wgb .wgb-ws-sessions li { font-size: .8rem; padding: .3rem .7rem; border: 1px solid rgba(26,89,156,.25); border-radius: var(--radius); background: #F7FAFD; }
-  .wgb .wgb-ws-sessions li strong { color: var(--dark-blue); margin-right: .3rem; }
 
   .wgb .wgb-ws-tagline { font-family: var(--font-sub); font-style: italic; color: var(--off-black) !important; margin-bottom: .4rem; }
   .wgb .wgb-ws-body p + p { margin-top: .1rem; }
@@ -155,15 +156,11 @@
   @media (max-width: 768px) {
     .wgb .wgb-section { padding: 3rem 0; }
     .wgb .wgb-container { padding: 0 1.25rem; }
-    .wgb .wgb-ws { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem; }
-    .wgb .wgb-ws-date { display: flex; align-items: baseline; gap: .4rem; text-align: left; border-right: 0; padding: 0 0 .75rem; border-bottom: 1px solid rgba(0,0,0,.08); }
-    .wgb .wgb-ws-month, .wgb .wgb-ws-day, .wgb .wgb-ws-dow { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: 0; color: var(--off-black); text-transform: none; margin: 0; }
-    .wgb .wgb-ws-month { color: var(--red); }
-    .wgb .wgb-ws-dow::before { content: '· '; }
-    .wgb .wgb-ws-count { margin: 0 0 0 auto; align-self: center; }
+    .wgb .wgb-ws { grid-template-columns: 1fr; grid-template-rows: none; gap: 1rem; padding: 1.25rem; }
     .wgb .wgb-ws-action { grid-column: 1 / -1; }
     .wgb .wgb-ws-action .wgb-btn { width: 100%; }
     .wgb .wgb-ws-details { grid-column: 1 / -1; }
+    .wgb .wgb-ws-when { grid-row: auto; }
     .wgb .wgb-ws-curriculum, .wgb .wgb-faq-grid { grid-template-columns: 1fr; }
     .wgb .wgb-signup { padding: 1.75rem 1.25rem; }
     .wgb .wgb-form { grid-template-columns: 1fr; }
@@ -188,16 +185,18 @@
 
         <!-- MAINTENANCE 101 (2 sessions) -->
         <li class="wgb-ws">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">4</div><div class="wgb-ws-dow">Mon</div><div class="wgb-ws-count">2 sessions</div></div>
+          <div class="wgb-ws-when">
+            <h4>Meets twice</h4>
+            <ol>
+              <li><span class="wgb-ws-when-date"><small>Mon</small>Jan 4</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+              <li><span class="wgb-ws-when-date"><small>Mon</small>Jan 11</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+            </ol>
+          </div>
           <div class="wgb-ws-body">
             <h3>Maintenance 101</h3>
             <p class="wgb-ws-tagline">Learn to fix your own bike. Hands-on, in a small group, on the bike you actually ride.</p>
             <p>No experience needed. In two evenings, you'll learn to handle the fixes that send most riders to the shop: flats, a dirty or worn chain, rubbing or weak brakes, and sloppy shifting.</p>
-            <ul class="wgb-ws-sessions">
-              <li><strong>1</strong>Mon Jan 4 · Wheels, tires &amp; chain</li>
-              <li><strong>2</strong>Mon Jan 11 · Brakes &amp; shifting</li>
-            </ul>
-            <div class="wgb-ws-meta"><span>Mondays, 5:30 – 8:30 PM</span><span>$110 for both sessions</span><span>6 students max</span></div>
+            <div class="wgb-ws-meta"><span>$110 for both sessions</span><span>6 students max</span></div>
           </div>
           <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Maintenance 101 — Mon Jan 4 &amp; 11">Sign Up</a></div>
 
@@ -252,20 +251,22 @@
 
         <!-- COMPLETE MAINTENANCE SERIES (6 sessions) -->
         <li class="wgb-ws" id="wgb-series">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">5</div><div class="wgb-ws-dow">Tue</div><div class="wgb-ws-count">6 sessions</div></div>
+          <div class="wgb-ws-when">
+            <h4>Meets 6 times</h4>
+            <ol>
+              <li><span class="wgb-ws-when-date"><small>Tue</small>Jan 5</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+              <li><span class="wgb-ws-when-date"><small>Thu</small>Jan 7</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+              <li><span class="wgb-ws-when-date"><small>Tue</small>Jan 12</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+              <li><span class="wgb-ws-when-date"><small>Thu</small>Jan 14</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+              <li><span class="wgb-ws-when-date"><small>Tue</small>Jan 19</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+              <li><span class="wgb-ws-when-date"><small>Thu</small>Jan 21</span><span class="wgb-ws-when-time">5:30 – 8:30 PM</span></li>
+            </ol>
+          </div>
           <div class="wgb-ws-body">
             <h3>Complete Maintenance Series</h3>
             <p class="wgb-ws-tagline">Six evenings. Every major system on your bike. Hands-on, on your own bike, start to finish.</p>
             <p>Our most in-depth class. Each session takes on one system of the bike, from the frame bearings to the shifters, so by the final night you can diagnose problems, handle routine maintenance, and take on real repairs yourself. Open to every level: brand-new riders start from the ground up in Session 1; experienced home mechanics fill the gaps.</p>
-            <ul class="wgb-ws-sessions">
-              <li><strong>1</strong>Tue Jan 5 · Foundations</li>
-              <li><strong>2</strong>Thu Jan 7 · Drivetrain</li>
-              <li><strong>3</strong>Tue Jan 12 · Bearings</li>
-              <li><strong>4</strong>Thu Jan 14 · Wheels</li>
-              <li><strong>5</strong>Tue Jan 19 · Brakes</li>
-              <li><strong>6</strong>Thu Jan 21 · Shifting &amp; final check</li>
-            </ul>
-            <div class="wgb-ws-meta"><span>Tuesdays &amp; Thursdays, 5:30 – 8:30 PM</span><span>$300, includes repair book</span><span>6 students max</span></div>
+            <div class="wgb-ws-meta"><span>$300, includes repair book</span><span>6 students max</span></div>
           </div>
           <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Complete Maintenance Series — Tue &amp; Thu, Jan 5–21">Join the Series</a></div>
 
