@@ -13,8 +13,10 @@
     4. Copy each entry.NUMBER into the matching name="" below (in the order the questions appear).
 
   ADDING / REMOVING A WORKSHOP:
-    Copy one <li class="wgb-ws"> block and edit it, then add a matching <option> in the
-    Workshop dropdown in the form. Delete both when the workshop is over.
+    Copy one <li class="wgb-ws"> block (including its <details> section) and edit it, then add a
+    matching <option> in the Workshop dropdown in the form. Delete both when the class is over.
+    For a multi-session class, the date box shows the first session and every session goes in
+    the wgb-ws-sessions list.
 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Lato:wght@300;400;700&family=Nunito:wght@700;800;900&display=swap');
@@ -41,7 +43,7 @@
   .wgb h2 { font-size: clamp(1.5rem,3vw,2.2rem); }
   .wgb h3 { font-size: 1.15rem; }
   .wgb .wgb-divider { width: 48px; height: 4px; background: var(--light-blue); border-radius: 2px; margin: 1rem 0 1.5rem; }
-  .wgb .wgb-intro { max-width: 640px; font-size: 1rem; line-height: 1.8; margin-bottom: 2.5rem; }
+  .wgb .wgb-intro { font-size: 1rem; line-height: 1.8; margin-bottom: 2.5rem; }
   .wgb .wgb-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 2rem; font-family: var(--font-body); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; border-radius: var(--radius); transition: all var(--transition); border: 2px solid transparent; cursor: pointer; }
   .wgb .wgb-btn-primary { background: var(--dark-blue); color: var(--white); border-color: var(--dark-blue); }
   .wgb .wgb-btn-primary:hover { background: #134678; border-color: #134678; }
@@ -63,6 +65,40 @@
   .wgb .wgb-ws-body p { font-size: .9rem; line-height: 1.7; color: #444; max-width: 620px; }
   .wgb .wgb-ws-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .6rem; font-size: .8rem; font-weight: 700; color: var(--dark-blue); }
   .wgb .wgb-ws-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+  /* Multi-session workshops */
+  .wgb .wgb-ws-count { display: inline-block; margin-top: .5rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 2px; background: rgba(101,139,67,.14); color: var(--green-text); white-space: nowrap; }
+  .wgb .wgb-ws-sessions { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .wgb .wgb-ws-sessions li { font-size: .8rem; padding: .3rem .7rem; border: 1px solid rgba(26,89,156,.25); border-radius: var(--radius); background: #F7FAFD; }
+  .wgb .wgb-ws-sessions li strong { color: var(--dark-blue); margin-right: .3rem; }
+
+  .wgb .wgb-ws-tagline { font-family: var(--font-sub); font-style: italic; color: var(--off-black) !important; margin-bottom: .4rem; }
+  .wgb .wgb-ws-body p + p { margin-top: .1rem; }
+
+  /* Expandable class details */
+  .wgb .wgb-ws-details { grid-column: 2 / -1; border-top: 1px solid rgba(0,0,0,.08); padding-top: 1rem; margin-top: -.25rem; }
+  .wgb .wgb-ws-details summary { cursor: pointer; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--dark-blue); list-style: none; display: inline-flex; align-items: center; gap: .5rem; }
+  .wgb .wgb-ws-details summary::-webkit-details-marker { display: none; }
+  .wgb .wgb-ws-details summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
+  .wgb .wgb-ws-details[open] summary::before { content: '−'; }
+  .wgb .wgb-ws-details summary:hover { color: #134678; }
+  .wgb .wgb-ws-details-inner { padding-top: .5rem; max-width: 860px; }
+  .wgb .wgb-ws-details h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 800; margin: 1.5rem 0 .75rem; }
+  .wgb .wgb-ws-details h5 { font-family: var(--font-body); font-size: .85rem; font-weight: 700; color: var(--dark-blue); margin-bottom: .4rem; }
+  .wgb .wgb-ws-details ul { padding-left: 1.1rem; font-size: .875rem; line-height: 1.65; color: #444; }
+  .wgb .wgb-ws-details li { margin-bottom: .3rem; }
+  .wgb .wgb-ws-details li strong { color: var(--off-black); }
+  .wgb .wgb-ws-curriculum { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; }
+  .wgb .wgb-ws-rhythm { font-family: var(--font-sub); font-size: .875rem; line-height: 1.7; color: #444; background: rgba(241,221,203,.5); border-left: 3px solid var(--green); padding: .85rem 1rem; margin-top: 1.25rem; }
+  .wgb .wgb-ws-details a, .wgb .wgb-good-to-know a { color: var(--dark-blue); text-decoration: underline; }
+
+  /* FAQ */
+  .wgb .wgb-faq dt { font-weight: 700; font-size: .9rem; margin-top: .9rem; }
+  .wgb .wgb-faq dt:first-child { margin-top: 0; }
+  .wgb .wgb-faq dd { font-size: .875rem; line-height: 1.7; color: #444; }
+  .wgb .wgb-good-to-know { margin: -2rem 0 4rem; padding: 2rem 0 0; }
+  .wgb .wgb-good-to-know h3 { font-size: 1.15rem; margin-bottom: 1.25rem; }
+  .wgb .wgb-faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; }
+  .wgb .wgb-faq-grid dt { margin-top: 0; margin-bottom: .2rem; }
 
   /* SIGN-UP FORM */
   .wgb .wgb-signup { background: var(--white); border-radius: var(--radius); border-top: 4px solid var(--green); padding: 2.5rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; scroll-margin-top: 2rem; }
@@ -111,6 +147,7 @@
 
   /* MOBILE */
   @media (max-width: 900px) {
+    .wgb .wgb-faq-grid { grid-template-columns: 1fr 1fr; }
     .wgb .wgb-signup { grid-template-columns: 1fr; gap: 1.5rem; }
     .wgb-footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .wgb-footer-brand { grid-column: 1 / -1; }
@@ -118,11 +155,16 @@
   @media (max-width: 768px) {
     .wgb .wgb-section { padding: 3rem 0; }
     .wgb .wgb-container { padding: 0 1.25rem; }
-    .wgb .wgb-ws { grid-template-columns: 72px 1fr; gap: 1.25rem; padding: 1.25rem; }
-    .wgb .wgb-ws-date { padding-right: 1rem; }
-    .wgb .wgb-ws-day { font-size: 2rem; }
+    .wgb .wgb-ws { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem; }
+    .wgb .wgb-ws-date { display: flex; align-items: baseline; gap: .4rem; text-align: left; border-right: 0; padding: 0 0 .75rem; border-bottom: 1px solid rgba(0,0,0,.08); }
+    .wgb .wgb-ws-month, .wgb .wgb-ws-day, .wgb .wgb-ws-dow { font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; letter-spacing: 0; color: var(--off-black); text-transform: none; margin: 0; }
+    .wgb .wgb-ws-month { color: var(--red); }
+    .wgb .wgb-ws-dow::before { content: '· '; }
+    .wgb .wgb-ws-count { margin: 0 0 0 auto; align-self: center; }
     .wgb .wgb-ws-action { grid-column: 1 / -1; }
     .wgb .wgb-ws-action .wgb-btn { width: 100%; }
+    .wgb .wgb-ws-details { grid-column: 1 / -1; }
+    .wgb .wgb-ws-curriculum, .wgb .wgb-faq-grid { grid-template-columns: 1fr; }
     .wgb .wgb-signup { padding: 1.75rem 1.25rem; }
     .wgb .wgb-form { grid-template-columns: 1fr; }
   }
@@ -137,64 +179,197 @@
   <section class="wgb-section">
     <div class="wgb-container">
 
-      <p class="wgb-eyebrow">Learn by Doing</p>
       <h2>Upcoming Workshops</h2>
       <div class="wgb-divider"></div>
-      <p class="wgb-intro">Small groups, real tools, and friendly instruction. Our workshops are held at the shop and are open to every skill level — bring your own bike if you can, or use one of ours. Spots are limited, so sign up below to save yours.</p>
+      <p class="wgb-intro">Hands-on bike maintenance classes at the shop, taught by professional mechanics from our service team. Classes are small, six students max, and you work on the bike you actually ride. Spots fill up, so sign up below to save yours.</p>
 
       <!-- WORKSHOP LIST — copy an <li> block to add one; delete it when it's over -->
-      <ul class="wgb-ws-list">
+      <ul class="wgb-ws-list" id="wgb-ws-list">
 
+        <!-- MAINTENANCE 101 (2 sessions) -->
         <li class="wgb-ws">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">12</div><div class="wgb-ws-dow">Tue</div></div>
+          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">4</div><div class="wgb-ws-dow">Mon</div><div class="wgb-ws-count">2 sessions</div></div>
           <div class="wgb-ws-body">
-            <h3>Flat Fix 101</h3>
-            <p>The one skill every rider needs. Learn to take a wheel off, find the puncture, patch or replace the tube, and get rolling again — on the road or at home.</p>
-            <div class="wgb-ws-meta"><span>7:30 – 8:30 PM</span><span>Free</span><span>8 spots</span></div>
+            <h3>Maintenance 101</h3>
+            <p class="wgb-ws-tagline">Learn to fix your own bike. Hands-on, in a small group, on the bike you actually ride.</p>
+            <p>No experience needed. In two evenings, you'll learn to handle the fixes that send most riders to the shop: flats, a dirty or worn chain, rubbing or weak brakes, and sloppy shifting.</p>
+            <ul class="wgb-ws-sessions">
+              <li><strong>1</strong>Mon Jan 4 · Wheels, tires &amp; chain</li>
+              <li><strong>2</strong>Mon Jan 11 · Brakes &amp; shifting</li>
+            </ul>
+            <div class="wgb-ws-meta"><span>Mondays, 5:30 – 8:30 PM</span><span>$110 for both sessions</span><span>6 students max</span></div>
           </div>
-          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Flat Fix 101 — Tue Jan 12">Sign Up</a></div>
+          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Maintenance 101 — Mon Jan 4 &amp; 11">Sign Up</a></div>
+
+          <details class="wgb-ws-details">
+            <summary>Full class details</summary>
+            <div class="wgb-ws-details-inner">
+              <h4>Why take it with us</h4>
+              <ul class="wgb-ws-why">
+                <li><strong>Small classes.</strong> Six students max, so you get real time with the instructor, not a demo you watch from the back.</li>
+                <li><strong>Your bike, not a loaner.</strong> You learn on the bike you actually ride, so every skill applies the moment you leave.</li>
+                <li><strong>Taught by working pros.</strong> Your instructor is a professional mechanic from our service team, with you for both sessions.</li>
+                <li><strong>We'll store your bike.</strong> Leave it with us between sessions; no hauling it home and back.</li>
+                <li><strong>Leave with it running better.</strong> Your bike gets cleaned, adjusted and checked as part of class.</li>
+                <li><strong>10% off</strong> parts and tools you buy during your course.</li>
+              </ul>
+
+              <h4>What you'll learn</h4>
+              <div class="wgb-ws-curriculum">
+                <div>
+                  <h5>Session 1 · Mon Jan 4: Wheels, tires and chain</h5>
+                  <ul>
+                    <li>Parts of your bike, and the 1-minute pre-ride safety check</li>
+                    <li>Removing and reinstalling wheels (quick release, thru-axle and bolt-on)</li>
+                    <li>Fixing a flat: patch it, replace the tube, and how tubeless setups work</li>
+                    <li>Cleaning and lubing your drivetrain, and checking chain wear</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Session 2 · Mon Jan 11: Brakes and shifting</h5>
+                  <ul>
+                    <li>Replacing, aligning and adjusting brake pads (rim and disc)</li>
+                    <li>Brake cable tension, and knowing when brakes need a pro</li>
+                    <li>Dialing in your rear shifting: barrel adjusters, indexing and limit screws</li>
+                    <li>Diagnose-it challenge: find and fix the problems we've planted on a shop bike</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="wgb-ws-rhythm">Every session follows the same rhythm: in the first half, you work step by step alongside your instructor. In the second half, you do it yourself on your own bike while the instructor checks and corrects your work.</p>
+
+              <h4>Questions about this class</h4>
+              <dl class="wgb-faq">
+                <dt>Do I need any experience?</dt>
+                <dd>None. If you can ride a bike, you're ready.</dd>
+                <dt>What if my bike needs parts?</dt>
+                <dd>Buy them at the shop during class at 10% off, or bring your own.</dd>
+                <dt>Want to go further?</dt>
+                <dd>The <a href="#wgb-series">Complete Maintenance Series</a> goes inside the bike: bearings, bottom brackets, wheels, cables and full drivetrain work.</dd>
+              </dl>
+            </div>
+          </details>
         </li>
 
-        <li class="wgb-ws">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">21</div><div class="wgb-ws-dow">Thu</div></div>
+        <!-- COMPLETE MAINTENANCE SERIES (6 sessions) -->
+        <li class="wgb-ws" id="wgb-series">
+          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">5</div><div class="wgb-ws-dow">Tue</div><div class="wgb-ws-count">6 sessions</div></div>
           <div class="wgb-ws-body">
-            <h3>Winter Riding Prep</h3>
-            <p>Keep riding through a Chicago winter. Lights, fenders, tire choices, layering, and the quick after-ride routine that keeps salt from eating your drivetrain.</p>
-            <div class="wgb-ws-meta"><span>7:30 – 9:00 PM</span><span>$15</span><span>10 spots</span></div>
+            <h3>Complete Maintenance Series</h3>
+            <p class="wgb-ws-tagline">Six evenings. Every major system on your bike. Hands-on, on your own bike, start to finish.</p>
+            <p>Our most in-depth class. Each session takes on one system of the bike, from the frame bearings to the shifters, so by the final night you can diagnose problems, handle routine maintenance, and take on real repairs yourself. Open to every level: brand-new riders start from the ground up in Session 1; experienced home mechanics fill the gaps.</p>
+            <ul class="wgb-ws-sessions">
+              <li><strong>1</strong>Tue Jan 5 · Foundations</li>
+              <li><strong>2</strong>Thu Jan 7 · Drivetrain</li>
+              <li><strong>3</strong>Tue Jan 12 · Bearings</li>
+              <li><strong>4</strong>Thu Jan 14 · Wheels</li>
+              <li><strong>5</strong>Tue Jan 19 · Brakes</li>
+              <li><strong>6</strong>Thu Jan 21 · Shifting &amp; final check</li>
+            </ul>
+            <div class="wgb-ws-meta"><span>Tuesdays &amp; Thursdays, 5:30 – 8:30 PM</span><span>$300, includes repair book</span><span>6 students max</span></div>
           </div>
-          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Winter Riding Prep — Thu Jan 21">Sign Up</a></div>
-        </li>
+          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Complete Maintenance Series — Tue &amp; Thu, Jan 5–21">Join the Series</a></div>
 
-        <li class="wgb-ws">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Jan</div><div class="wgb-ws-day">24</div><div class="wgb-ws-dow">Sun</div></div>
-          <div class="wgb-ws-body">
-            <h3>E-Bike &amp; Cargo Bike Clinic</h3>
-            <p>Thinking about going electric or hauling more by bike? A relaxed, no-pressure session on what to look for, how to care for a battery, and which setup fits your life.</p>
-            <div class="wgb-ws-meta"><span>10:00 – 11:00 AM</span><span>Free</span><span>12 spots</span></div>
-          </div>
-          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="E-Bike &amp; Cargo Bike Clinic — Sun Jan 24">Sign Up</a></div>
-        </li>
+          <details class="wgb-ws-details">
+            <summary>Full class details</summary>
+            <div class="wgb-ws-details-inner">
+              <h4>Why take it with us</h4>
+              <ul class="wgb-ws-why">
+                <li><strong>Small classes.</strong> Six students max, so the instructor can work through every repair with you.</li>
+                <li><strong>Your bike, start to finish.</strong> You work on the bike you ride, not a loaner, and leave with every system serviced and safety-checked by your instructor.</li>
+                <li><strong>Taught by working pros.</strong> One professional mechanic from our service team stays with your group for all six sessions.</li>
+                <li><strong>We'll store your bike.</strong> It stays with us between sessions, mid-project and safe.</li>
+                <li><strong>Your own repair manual.</strong> Every student gets the Park Tool Big Blue Book of Bicycle Repair to keep, plus short videos to watch before each class.</li>
+                <li><strong>15% off</strong> parts your bike needs during the series.</li>
+              </ul>
 
-        <li class="wgb-ws">
-          <div class="wgb-ws-date"><div class="wgb-ws-month">Feb</div><div class="wgb-ws-day">7</div><div class="wgb-ws-dow">Sun</div></div>
-          <div class="wgb-ws-body">
-            <h3>Drivetrain Basics: Clean, Lube &amp; Adjust</h3>
-            <p>Get to know your chain, cassette, and derailleurs. We'll clean and lube a drivetrain together, then tune shifting so it's quiet and crisp.</p>
-            <div class="wgb-ws-meta"><span>10:00 – 11:30 AM</span><span>$20</span><span>8 spots</span></div>
-          </div>
-          <div class="wgb-ws-action"><a class="wgb-btn wgb-btn-outline" href="#wgb-signup" data-workshop="Drivetrain Basics — Sun Feb 7">Sign Up</a></div>
+              <h4>What you'll learn</h4>
+              <div class="wgb-ws-curriculum">
+                <div>
+                  <h5>Session 1 · Tue Jan 5: Foundations</h5>
+                  <ul>
+                    <li>Repair stands, tools and how to use them without damaging parts</li>
+                    <li>Bike anatomy: what every part is called and what it does</li>
+                    <li>Core skills: torque, threads, cleaning and choosing the right lube or grease</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Session 2 · Thu Jan 7: Drivetrain</h5>
+                  <ul>
+                    <li>Removing and installing cranks</li>
+                    <li>Bottom bracket standards and installation</li>
+                    <li>Chain wear, sizing, removal and installation</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Session 3 · Tue Jan 12: Bearings</h5>
+                  <ul>
+                    <li>Hub overhaul: clean, grease and adjust</li>
+                    <li>Headset service and adjustment</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Session 4 · Thu Jan 14: Wheels</h5>
+                  <ul>
+                    <li>Removing and installing cassettes and freewheels</li>
+                    <li>Truing a wheel on the stand, and spoke tension basics</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Session 5 · Tue Jan 19: Brakes</h5>
+                  <ul>
+                    <li>Cutting, routing and installing cables and housing</li>
+                    <li>Adjusting rim and mechanical disc brakes</li>
+                    <li>Hydraulic disc basics: pad replacement and how a bleed works</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5>Session 6 · Thu Jan 21: Shifting and final check</h5>
+                  <ul>
+                    <li>Derailleur adjustment: limits, indexing and hanger alignment</li>
+                    <li>How your shifters work, and common shifting problems</li>
+                    <li>A full instructor safety check and sign-off on your bike</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="wgb-ws-rhythm">Every session follows the same rhythm: in the first half, you work step by step alongside your instructor. In the second half, you do it yourself on your own bike while the instructor checks and corrects your work.</p>
+
+              <h4>Questions about this series</h4>
+              <dl class="wgb-faq">
+                <dt>Do I need any experience?</dt>
+                <dd>No. Session 1 starts from the basics. If you've already taken Maintenance 101, you'll move faster and go deeper.</dd>
+                <dt>How is this different from Maintenance 101?</dt>
+                <dd><a href="#wgb-ws-list">Maintenance 101</a> covers the everyday fixes in two evenings: flats, chain care, brake pads and shifting adjustments. The Complete Maintenance Series goes inside the bike: bearings, bottom brackets, wheels, cables and full drivetrain work.</dd>
+                <dt>What if my bike needs parts?</dt>
+                <dd>Most bikes turn up a worn part or two once you look inside. Buy them at the shop during the series at 15% off, or bring your own.</dd>
+                <dt>Can I ride my bike during the series?</dt>
+                <dd>Plan on leaving it with us. Work in progress stays on the stand between sessions, so your bike may not be rideable until the final night.</dd>
+              </dl>
+            </div>
+          </details>
         </li>
 
       </ul>
 
+      <!-- QUESTIONS FOR EVERY CLASS -->
+      <div class="wgb-good-to-know">
+        <h3>Good to know for every class</h3>
+        <dl class="wgb-faq wgb-faq-grid">
+          <div><dt>What should I bring?</dt><dd>Your bike and clothes you don't mind getting greasy. We provide all tools.</dd></div>
+          <div><dt>Can I bring my e-bike?</dt><dd>Our classes are built for non-electric bikes. If you ride an e-bike, ask us about our e-bike options.</dd></div>
+          <div><dt>What if I miss a session?</dt><dd>Life happens. Book one free 90-minute catch-up session with your instructor before the next class so you don't fall behind. Additional catch-up time is billed at our standard shop labor rate.</dd></div>
+          <div><dt>What's your refund policy?</dt><dd>Full refund up to 5 days before your first session. After that, you can transfer to the next class at no charge.</dd></div>
+          <div><dt>Can I buy it as a gift?</dt><dd>Yes. Wheelie Good Bikes gift cards can be used for any class.</dd></div>
+          <div><dt>Other questions?</dt><dd>Call <a href="tel:7737399119">(773) 739-9119</a>, email <a href="mailto:info@wheeliegoodbikeschicago.com">info@wheeliegoodbikeschicago.com</a>, or stop by 6981 N Sheridan Rd.</dd></div>
+        </dl>
+      </div>
+
       <!-- SIGN-UP FORM -->
       <div class="wgb-signup" id="wgb-signup">
         <div class="wgb-signup-aside">
-          <p class="wgb-eyebrow">Save Your Spot</p>
           <h2>Sign up for a workshop</h2>
           <div class="wgb-divider"></div>
-          <p>Pick a workshop and leave your details. We'll confirm your spot by email within a day or two. Paid workshops are paid at the shop on the day.</p>
-          <p>Can't make it after all? Just reply to your confirmation email or call us at <a href="tel:7737399119">(773) 739-9119</a> so someone else can take your spot.</p>
+          <p>Pick a workshop and enter your information here. We'll confirm your spot by texting you a link to pay within a day or two. Your signup is only complete after you have completed payment.</p>
+          <p>Can't make it after all? Just reply to our text or call us at <a href="tel:7737399119">(773) 739-9119</a> so someone else can take your spot.</p>
         </div>
 
         <div>
@@ -207,10 +382,8 @@
               <!-- Keep these options in sync with the workshop list above -->
               <select id="wgb-workshop" name="entry.438747861" required>
                 <option value="">Choose a workshop…</option>
-                <option>Flat Fix 101 — Tue Jan 12</option>
-                <option>Winter Riding Prep — Thu Jan 21</option>
-                <option>E-Bike &amp; Cargo Bike Clinic — Sun Jan 24</option>
-                <option>Drivetrain Basics — Sun Feb 7</option>
+                <option>Maintenance 101 — Mon Jan 4 &amp; 11</option>
+                <option>Complete Maintenance Series — Tue &amp; Thu, Jan 5–21</option>
               </select>
             </div>
 
@@ -225,13 +398,13 @@
             </div>
 
             <div class="wgb-field wgb-field-full">
-              <label for="wgb-phone">Phone <span class="wgb-opt">(optional)</span></label>
-              <input id="wgb-phone" name="entry.1061450614" type="tel" autocomplete="tel">
+              <label for="wgb-phone">Phone <span class="wgb-opt">(we'll text your payment link here)</span></label>
+              <input id="wgb-phone" name="entry.1061450614" type="tel" autocomplete="tel" required>
             </div>
 
             <div class="wgb-field wgb-field-full">
               <label for="wgb-notes">Anything we should know? <span class="wgb-opt">(optional)</span></label>
-              <textarea id="wgb-notes" name="entry.169009845" placeholder="Bringing a friend, your bike type, accessibility needs…"></textarea>
+              <textarea id="wgb-notes" name="entry.169009845" placeholder="What you're trying to get out of the workshop, your bike type, any accessibility needs, etc."></textarea>
             </div>
 
             <p class="wgb-form-status" id="wgb-form-status" role="alert"></p>
@@ -244,7 +417,7 @@
 
           <div class="wgb-thanks" role="status" aria-live="polite">
             <h3>You're on the list!</h3>
-            <p>Thanks for signing up. We'll send a confirmation to your email soon. Questions in the meantime? Call <a href="tel:7737399119">(773) 739-9119</a>.</p>
+            <p>Thanks for signing up. We'll text you a link to pay within a day or two. Your spot is confirmed once payment is complete. Questions in the meantime? Call <a href="tel:7737399119">(773) 739-9119</a>.</p>
             <button type="button" class="wgb-btn wgb-btn-outline" id="wgb-again">Sign up for another</button>
           </div>
 
