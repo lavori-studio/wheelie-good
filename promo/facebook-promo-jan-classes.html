@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Source for facebook-promo-jan-classes.jpg (1080x1080). -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=Lato:wght@400;700;900&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--dark-blue:#1A599C;--green:#658B43;--beige:#D2B89E;--light-blue:#4A97A7;--red:#A32327;--off-black:#101A23;--cream:#F1DDCB;--orange:#EF4723}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1080px;height:1080px;overflow:hidden;position:relative;font-family:Lato,sans-serif;color:var(--off-black);background:var(--cream)}
+  .gear{position:absolute;right:-150px;top:-150px;width:520px;height:520px}
+  .head{padding:66px 72px 0;position:relative}
+  .logo{font-weight:900;font-size:26px;letter-spacing:.08em;text-transform:uppercase}
+  .logo span{color:var(--light-blue)}
+  .tag{display:inline-block;margin-top:44px;background:var(--green);color:#fff;font-weight:900;font-size:22px;letter-spacing:.12em;text-transform:uppercase;padding:9px 16px;border-radius:4px}
+  h1{font-family:Nunito;font-weight:900;font-size:98px;line-height:.98;margin-top:24px;max-width:700px}
+  h1 span{color:var(--dark-blue)}
+  .sub{font-family:'Noto Serif';font-style:italic;font-size:32px;color:#4a4036;margin-top:22px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:48px 72px 0}
+  .card{background:#fff;border-radius:10px;padding:30px 30px 26px;border-top:9px solid var(--dark-blue)}
+  .card.b{border-top-color:var(--orange)}
+  .card h2{font-family:Nunito;font-weight:900;font-size:33px;line-height:1.08;min-height:72px}
+  .when{font-size:24px;font-weight:700;color:var(--dark-blue);margin-top:12px;line-height:1.35}
+  .when small{display:block;font-weight:400;color:#555;font-size:22px}
+  .price{font-family:Nunito;font-weight:900;font-size:48px;margin-top:14px}
+  .foot{text-align:center;font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-top:30px}
+  .price small{font-family:Lato;font-weight:400;font-size:21px;color:#555}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:108px;background:var(--off-black);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Nunito;font-weight:900;font-size:35px}
+  .bar span{color:var(--beige)}
+</style></head>
+<body>
+  <!-- Chainring illustration -->
+  <svg class="gear" viewBox="-260 -260 520 520">
+    <g fill="#EF4723">
+      <circle r="205"/>
+    </g>
+    <g id="teeth" fill="#EF4723"></g>
+    <circle r="150" fill="#F1DDCB"/>
+    <g fill="#EF4723">
+      <rect x="-14" y="-150" width="28" height="300" rx="10"/>
+      <rect x="-14" y="-150" width="28" height="300" rx="10" transform="rotate(72)"/>
+      <rect x="-14" y="-150" width="28" height="300" rx="10" transform="rotate(144)"/>
+      <rect x="-14" y="-150" width="28" height="300" rx="10" transform="rotate(216)"/>
+      <rect x="-14" y="-150" width="28" height="300" rx="10" transform="rotate(288)"/>
+      <circle r="62"/>
+    </g>
+    <circle r="26" fill="#F1DDCB"/>
+  </svg>
+  <script>
+    var g=document.getElementById('teeth'),n=36;
+    for(var i=0;i<n;i++){var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      r.setAttribute('x',-11);r.setAttribute('y',-236);r.setAttribute('width',22);r.setAttribute('height',40);r.setAttribute('rx',5);
+      r.setAttribute('transform','rotate('+(i*360/n)+')');g.appendChild(r);}
+  </script>
+
+  <div class="head">
+    <div class="logo">Wheelie <span>Good</span> Bikes</div>
+    <div class="tag">Sign-ups now open</div>
+    <h1>Become your own <span>mechanic.</span></h1>
+    <p class="sub">Small, hands-on classes at the shop. No experience needed.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>Maintenance 101</h2>
+      <p class="when">Mon Jan 4 &amp; Mon Jan 11<small>2 evenings · 5:30–8:30 PM</small></p>
+      <p class="price">$110</p>
+    </div>
+    <div class="card b">
+      <h2>Complete Maintenance Series</h2>
+      <p class="when">Tue &amp; Thu, Jan 5–21<small>6 evenings · 5:30–8:30 PM</small></p>
+      <p class="price">$300 <small>repair book included</small></p>
+    </div>
+  </div>
+
+  <p class="foot">6 students max · taught by our shop mechanics</p>
+
+  <div class="bar">Sign up at&nbsp;<span>wheeliegoodbikeschicago.com/workshops</span></div>
+</body></html>
